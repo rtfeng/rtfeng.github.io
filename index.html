@@ -560,6 +560,11 @@
       au:"Anbin Wu, Zhiyong Feng, Ruitao Feng, Zhenchang Xing, Yang Liu",
       venue:"ACM Transactions on Software Engineering and Methodology", doi:"10.1145/3833417",
       d:"Broken object level authorization (BOLA) lets users reach objects they do not own, and it is a top risk for web APIs. This work revisits BOLA attacks through zero-trust principles. It studies how attackers exploit missing per-object checks and what that means for API defence." },
+    { c:"access", k:"SDPAPI", y:2026, v:"TOSEM", type:"journal",
+      t:"Dynamic API Role Perimeter Discovery for Broken Function Level Authorization Detection",
+      au:"Anbin Wu, Zhiyong Feng, Ruitao Feng, Haifeng Shen, Zhenchang Xing, Yang Liu",
+      venue:"ACM Transactions on Software Engineering and Methodology", doi:"10.1145/3872842",
+      d:"Broken function level authorization (BFLA) lets low-privilege users call APIs meant for higher roles. Finding it first needs the role of every API, which static models often get wrong. SDPAPI learns roles from the system itself. It groups APIs that act on the same resource with similar permissions, links these groups across pages, and clusters them into roles. It identifies API roles with 91.2% accuracy, cuts false positives of BFLA testing tools by 92%, and found 33 new BFLA vulnerabilities in open-source projects." },
     { c:"access", k:"QAE-BAC", y:2026, v:"IoTJ", type:"journal",
       t:"QAE-BAC: Achieving Quantifiable Anonymity and Efficiency in Blockchain-Based Access Control With Attribute",
       au:"Jie Zhang, Xiaohong Li, Mengke Zhang, Ruitao Feng, Shanshan Xu, Zhe Hou, Guangdong Bai",
@@ -757,7 +762,7 @@
     return lines.join("\n");
   }
   /* PDF links: every paper links to a self-hosted copy in papers/ when that file exists */
-  const LOCAL_PDF = new Set(["ActiveML", "BOLA", "Behavior", "BeyondDec", "BeyondFid", "CAShift", "CPDP", "Cohort", "ConVReach", "DLFuzz", "Enmob", "FCGHunter", "FOCUS", "FT2Ra", "FidelityGPT", "GEAD", "IconChecker", "IoTMal", "JavaQA", "Knowledge", "LIMR", "MU-PRS", "MedExChain", "MediChain", "PHRChain", "PatchID", "PerfMal", "QAE-BAC", "SAST", "SMTPRT", "SeqMobile", "SwiftGuard", "TARL", "TransRepair", "VeriFuzzy", "VulAug", "VulTegra", "WebNorm"]);
+  const LOCAL_PDF = new Set(["ActiveML", "BOLA", "Behavior", "BeyondDec", "BeyondFid", "CAShift", "CPDP", "Cohort", "ConVReach", "DLFuzz", "Enmob", "FCGHunter", "FOCUS", "FT2Ra", "FidelityGPT", "GEAD", "IconChecker", "IoTMal", "JavaQA", "Knowledge", "LIMR", "MU-PRS", "MedExChain", "MediChain", "PHRChain", "PatchID", "PerfMal", "QAE-BAC", "SAST", "SMTPRT", "SeqMobile", "SwiftGuard", "TARL", "TransRepair", "VeriFuzzy", "VulAug", "VulTegra", "WebNorm", "SDPAPI"]);
   function linkOf(p) {
     if (p.pending || !LOCAL_PDF.has(p.k)) return null;
     return { href: "papers/" + p.k + ".pdf", label: "PDF" };
@@ -856,7 +861,7 @@
     { name: "Xuzhe Ma",     degree: "Full-time PhD", school: "SCU", pubs: [], status: "current" },
     { name: "Kevin Halim",  degree: "Full-time PhD",           school: "NTU", pubs: [], status: "current" },
     { name: "Zhiping Zhou", degree: "Part-time PhD", school: "TJU", pubs: ["NDSS"], status: "current" },
-    { name: "Anbin Wu",     degree: "Part-time PhD", school: "TJU", pubs: ["TOSEM"], status: "current" },
+    { name: "Anbin Wu",     degree: "Part-time PhD", school: "TJU", pubs: ["TOSEM ×2"], status: "current" },
     { name: "Qin Wang",     degree: "MRes",          school: "SCU", pubs: [], status: "current" }
   ];
   /* Listing rule: SCU students always; students elsewhere once they have a first-author paper. */
@@ -892,6 +897,12 @@
     sec.hidden = !on; document.body.classList.toggle("view-students", on);
     if (on) { window.scrollTo(0, 0); track("view/students"); }
   }
+
+  /* Extra guide keywords for papers whose topic words collide with broader intents. */
+  const PAPER_KW = {
+    SDPAPI: ["bfla", "broken function level", "function level authorization", "api role", "vertical privilege escalation"],
+    BOLA: ["bola", "broken object level", "object level authorization", "idor"]
+  };
 
   const DEST = {
     about:      { label: "About me", href: "#about" },
@@ -1033,6 +1044,7 @@
     const name = SHORT(p).toLowerCase(), key = p.k.toLowerCase();
     const kw = [key, key];
     if (name.length <= 24 && name !== key) kw.push(name, name);
+    (PAPER_KW[p.k] || []).forEach(w => kw.push(w, w));
     INTENTS["p-" + p.k] = { ans: `"${p.t}" (${p.venue}, ${p.y}${p.pending ? ", to appear" : ""}). ${p.d}`,
       dest: [pdest(p.k), "pubs"], kw, ex: [p.t] };
   });
