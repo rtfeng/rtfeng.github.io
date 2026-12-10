@@ -17,6 +17,9 @@
   canvas:active{cursor:grabbing}
   .msg{min-height:1.6em;font-weight:600;color:var(--accent);margin-top:12px}
   a{color:var(--accent)}
+  .loh{margin-top:14px}
+  .loh button{font:600 .95rem system-ui,sans-serif;background:#f5d38a;color:#3b2a06;border:1px solid #d9b04f;border-radius:999px;padding:7px 16px;cursor:pointer}
+  .loh button:hover{background:#ffe3a3}
 </style>
 </head>
 <body>
@@ -25,6 +28,7 @@
   <p>The page you wanted is not here. Sink a free throw to go home, or just <a href="/">take the stairs</a>.</p>
   <canvas id="c" width="720" height="420" aria-label="Basketball mini-game: drag back from the ball and release to shoot"></canvas>
   <div class="msg" id="msg" aria-live="polite">Drag back from the ball, then let go.</div>
+  <p class="loh"><button type="button" id="loh">Lay on Hands</button> Restores this page to full health.</p>
 </main>
 <script>
 (function () {
@@ -117,6 +121,7 @@
     draw(); requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+  document.getElementById("loh").addEventListener("click", () => { msg.textContent = "Healed to full. Taking you home…"; setTimeout(() => { location.href = "/"; }, 700); });
 })();
 </script>
 <script data-goatcounter="https://rtfeng.goatcounter.com/count" data-goatcounter-settings='{"path":"404"}' async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>

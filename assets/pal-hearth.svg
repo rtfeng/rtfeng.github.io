@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Inside a golden protective bubble, an armoured knight in silhouette with a sword and an ornate shield slung on his back channels a green glowing stone to go home">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a22"/><stop offset="1" stop-color="#05090c"/></linearGradient>
+    <linearGradient id="blade" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <linearGradient id="goldF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#f0bf45"/><stop offset="1" stop-color="#9a6514"/></linearGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#fff2b0"/><stop offset="1" stop-color="#ffc940" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip"><rect width="200" height="200" rx="16"/></clipPath>
+    <radialGradient id="bubble" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#ffe9a6" stop-opacity="0"/><stop offset=".8" stop-color="#ffd46b" stop-opacity=".12"/><stop offset=".94" stop-color="#ffe08a" stop-opacity=".7"/><stop offset="1" stop-color="#fff3c4" stop-opacity=".95"/></radialGradient>
+    <radialGradient id="stone" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3fff2"/><stop offset=".35" stop-color="#8ff0a2"/><stop offset="1" stop-color="#2fc062" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="200" height="200" fill="url(#bg)"/>
+    <ellipse cx="100" cy="168" rx="70" ry="10" fill="#ffd46b" opacity=".16"/>
+    <!-- behind the body: shield's back face and the sword, slung -->
+    <g transform="translate(100 112) scale(1.25)">
+      <path d="M-22 -36 L0 -42 L22 -36 L26 -10 L22 14 L10 34 L0 44 L-10 34 L-22 14 L-26 -10 Z" fill="#1a1308" stroke="url(#goldF)" stroke-width="3"/>
+      <path d="M-18 -20 L18 -20 M-18 8 L18 8" stroke="#5a3d10" stroke-width="3"/>
+    </g>
+    <g transform="translate(127 75) rotate(209) scale(1.0)">
+      <path d="M-3.6 -2 L-3.6 -50 L0 -60 L3.6 -50 L3.6 -2 Z" fill="url(#blade)"/>
+      <path d="M0 -6 V-48" stroke="#e7c36a" stroke-width="1"/>
+      <path d="M-14 -1 L-12 -5 L-4 -4 L0 -7 L4 -4 L12 -5 L14 -1 L11 1 L-11 1 Z" fill="url(#goldF)" stroke="#7a4e0c" stroke-width=".6"/>
+      <rect x="-1.9" y="1" width="3.8" height="11" fill="#3a2a10" stroke="#ffd46b" stroke-width=".8"/>
+      <path d="M0 12 L3.6 15.2 L0 19 L-3.6 15.2 Z" fill="url(#goldF)"/>
+    </g>
+    <path d="M86 92 L114 92 L134 168 L66 168 Z" fill="#101a21" stroke="#ffd46b" stroke-width="1" stroke-opacity=".6"/>
+    <g fill="#0a1014" stroke="#ffd46b" stroke-width="1.4" stroke-linejoin="miter">
+      <path d="M88 142 L97 142 L96 160 L98 166 L84 166 L86 160 Z"/>
+      <path d="M103 142 L112 142 L114 160 L116 166 L102 166 L104 160 Z"/>
+      <path d="M86 128 L114 128 L118 144 L100 148 L82 144 Z"/>
+      <path d="M84 88 L116 88 L120 100 L112 128 L88 128 L80 100 Z"/>
+      <path d="M90 94 L100 112 L110 94" fill="none"/>
+      <path d="M80 98 L72 112 L88 120 L94 110 Z"/><path d="M120 98 L128 112 L112 120 L106 110 Z"/>
+      <path d="M70 98 L76 84 L90 82 L94 92 L84 100 Z"/>
+      <path d="M130 98 L124 84 L110 82 L106 92 L116 100 Z"/>
+      <path d="M90 70 L100 56 L110 70 L110 82 L104 88 L96 88 L90 82 Z"/>
+      <path d="M100 56 L100 50" stroke-width="2"/>
+    </g>
+    <path d="M93 73 H107" stroke="#ffd46b" stroke-width="1.8" stroke-linecap="square"/>
+    <path d="M100 73 V84" stroke="#ffd46b" stroke-width="1.2"/>
+    <!-- green hearthstone between the hands -->
+    <circle cx="100" cy="114" r="14" fill="url(#stone)" filter="url(#glow)"/>
+    <path d="M100 107 L105 112 L103 119 L97 119 L95 112 Z" fill="#dfffe3" stroke="#6fe08a" stroke-width=".8"/>
+    <g fill="none" stroke="#8ff0a2" stroke-width="1.2" opacity=".85"><path d="M86 104 C80 96 88 88 96 92"/><path d="M114 124 C122 130 116 140 108 136"/></g>
+    <!-- divine shield bubble -->
+    <circle cx="100" cy="110" r="78" fill="url(#bubble)"/>
+    <circle cx="100" cy="110" r="78" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".9"/>
+    <path d="M48 70 C58 54 76 44 100 41" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    <!-- thought bubble: dreaming of the inn -->
+    <g fill="#fbf5e4" opacity=".95">
+      <circle cx="116" cy="58" r="2.2"/><circle cx="122" cy="49" r="3.2"/><circle cx="129" cy="40" r="4.2"/>
+    </g>
+    <path d="M136 30 C130 18 142 6 154 11 C158 1 178 0 184 9 C196 7 202 20 196 28 C204 38 196 52 184 50 C178 60 156 60 150 52 C136 56 128 42 136 30 Z" fill="#fbf5e4" stroke="#ffd46b" stroke-width="1.2"/>
+    <!-- timber-framed inn -->
+    <g stroke="#3a2612" stroke-width="1" stroke-linejoin="round">
+      <!-- chimney -->
+      <rect x="153" y="13" width="5" height="9" fill="#6b4a2a"/>
+      <!-- steep roof -->
+      <path d="M146 27 L165 11 L184 27 Z" fill="#5a3a20"/>
+      <path d="M150 24 L180 24 M155 20 L175 20 M160 16 L170 16" stroke="#3a2612" stroke-width=".6" opacity=".7"/>
+      <!-- jettied upper floor -->
+      <rect x="148" y="27" width="34" height="10" fill="#ecd9ae"/>
+      <path d="M148 27 L182 27 M148 37 L182 37 M157 27 V37 M165 27 V37 M173 27 V37 M148 27 L157 37 M182 27 L173 37" stroke="#3a2612" stroke-width=".9"/>
+      <!-- ground floor -->
+      <rect x="151" y="37" width="28" height="12" fill="#e6d0a0"/>
+      <path d="M151 37 V49 M179 37 V49 M151 49 H179" stroke="#3a2612"/>
+    </g>
+    <!-- glowing windows and door -->
+    <g fill="#ffcf4d" stroke="#3a2612" stroke-width=".7">
+      <rect x="150.5" y="29.5" width="5" height="5"/><rect x="167" y="29.5" width="5" height="5"/>
+      <rect x="153" y="40" width="5" height="5"/>
+    </g>
+    <path d="M153 42.5 h5 M155.5 40 v5 M150.5 32 h5 M153 29.5 v5 M167 32 h5 M169.5 29.5 v5" stroke="#3a2612" stroke-width=".5"/>
+    <path d="M163 49 V43 C163 40 170 40 170 43 V49 Z" fill="#3a2612"/>
+    <path d="M164.6 49 V44 C164.6 42.4 168.4 42.4 168.4 44 V49 Z" fill="#ffb92e" opacity=".85"/>
+    <!-- lantern by the door -->
+    <circle cx="161" cy="41.5" r="1.3" fill="#fff1a8"/><circle cx="161" cy="41.5" r="3" fill="#ffd46b" opacity=".35"/>
+    <!-- iron bracket and hanging tankard sign -->
+    <path d="M179 32 H189 M181 32 L184 35" stroke="#3a2612" stroke-width="1"/>
+    <path d="M185 32 V34 M188 32 V34" stroke="#3a2612" stroke-width=".7"/>
+    <rect x="183.5" y="34" width="6.5" height="6" rx="1" fill="#5a3a20" stroke="#3a2612" stroke-width=".6"/>
+    <path d="M185 35.4 h2.6 v3.4 h-2.6 Z" fill="#ffcf4d"/><path d="M187.6 36 h.9 v2 h-.9" fill="none" stroke="#ffcf4d" stroke-width=".6"/>
+    <!-- smoke -->
+    <path d="M155.5 12 C153 9 158 7 155.5 4 C153.5 2 157 0 156 -2" fill="none" stroke="#a7adb0" stroke-width="1.1" stroke-linecap="round"/>
+    <rect x="54" y="188" width="92" height="7" rx="3.5" fill="#000" stroke="#ffd46b" stroke-width="1.2" opacity=".9"/>
+    <rect x="55.5" y="189.5" width="62" height="4" rx="2" fill="#5fdc7e"/>
+  </g>
+</svg>

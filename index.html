@@ -154,11 +154,16 @@
   .egg{background:#1c2c3a;border:1px solid #2c4152;border-radius:12px;padding:16px}
   .egg h3{color:#fff;margin:0 0 6px;font-family:Inter,sans-serif;font-size:1rem}
   .egg p{color:#d4dee5;font-size:.92rem;margin:0}
-  .egg .meme{font-family:"Press Start 2P",monospace;font-size:.72rem;line-height:1.9;color:#f5b642;margin-bottom:8px}
+  .egg .meme{font-family:"Press Start 2P",monospace;font-size:.72rem;line-height:1.9;color:#f5c451;margin-bottom:8px}
   .classes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .classes button{font:500 .8rem Inter,sans-serif;background:#0e1820;color:#e8eef2;border:1px solid #2c4152;border-radius:6px;padding:5px 9px;cursor:pointer}
-  .classes button:hover{border-color:#f5b642}
-  .classes button.ok{background:#ff7c0a;border-color:#ff7c0a;color:#14202b;font-weight:600}
+  .classes button:hover{border-color:#f5c451}
+  .classes button.old{opacity:.65;font-style:italic;cursor:default}
+  #bubble{position:fixed;inset:0;pointer-events:none;z-index:55;opacity:0;transition:opacity .35s;box-shadow:inset 0 0 70px 20px rgba(255,200,80,.55),inset 0 0 24px 4px rgba(255,214,102,.6),inset 0 0 0 3px rgba(255,200,80,.9)}
+  body.bubble #bubble{opacity:1;animation:bubblePulse 1.6s ease-in-out infinite}
+  @keyframes bubblePulse{0%,100%{box-shadow:inset 0 0 60px 16px rgba(255,200,80,.45),inset 0 0 20px 3px rgba(255,214,102,.5),inset 0 0 0 3px rgba(255,200,80,.85)}50%{box-shadow:inset 0 0 95px 28px rgba(255,200,80,.7),inset 0 0 30px 6px rgba(255,224,140,.75),inset 0 0 0 4px rgba(255,240,190,1)}}
+  @media (prefers-reduced-motion:reduce){body.bubble #bubble{animation:none}}
+  .classes button.ok{background:#f5c451;border-color:#f5c451;color:#2b2006;font-weight:600}
   .classes button.no{opacity:.45}
   .egg .verdict{margin-top:10px;min-height:1.4em;color:#f5d38a}
   /* side quests */
@@ -168,9 +173,6 @@
   .result.shell .ps{color:#6fdc95}
   .result.r2 .ans.quote{font-family:"Source Serif 4",Georgia,serif;font-size:1.05rem;font-style:italic;border-left:3px solid var(--accent);padding-left:12px}
   .result.flag{background:#fff6dc;border:1px solid #f0d58a}
-  body.bear{--accent:#7a4a1f;--accent-2:#f4e8d9;--bg:#fbf6ef;--line:#eadbc8;
-    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='%237a4a1f'%3E%3Cellipse cx='14' cy='18' rx='7' ry='6'/%3E%3Ccircle cx='6' cy='10' r='3'/%3E%3Ccircle cx='11' cy='6' r='3'/%3E%3Ccircle cx='17' cy='6' r='3'/%3E%3Ccircle cx='22' cy='10' r='3'/%3E%3C/g%3E%3C/svg%3E") 14 14, auto}
-  body.bear nav.top{background:rgba(251,246,239,.94)}
   .quests{margin-top:20px;border-top:1px solid #2c4152;padding-top:16px}
   .quests h3{color:#fff;margin:0 0 4px;font-family:Inter,sans-serif;font-size:1rem}
   .quests .count{color:#f5d38a;font-family:"Press Start 2P",monospace;font-size:.7rem;margin-bottom:12px}
@@ -436,7 +438,7 @@
       <div class="egg"><h3>🍜 Cooking</h3><p>Chinese and Japanese home-style dishes. Like fuzzing: change the input a little, taste, repeat.</p></div>
       <div class="egg">
         <h3>⚔️ World of Warcraft</h3>
-        <p class="meme">“银鳞胸甲，蓝色品质，5G一件！”</p>
+        <p class="meme">“Bubble, then hearth. Works every time.”</p>
         <p>Old-school Azeroth player. Guess my class:</p>
         <div class="classes" id="classes"></div>
         <p class="verdict" id="verdict" aria-live="polite"></p>
@@ -455,6 +457,7 @@
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="bubble" aria-hidden="true"></div>
 
 <div id="cv" role="dialog" aria-modal="true" aria-label="Curriculum vitae">
   <div class="cv-bar"><span class="msg" id="cvMsg"></span>
@@ -1269,10 +1272,10 @@
      SIDE QUESTS (all local; nothing leaves the browser)
      ========================================================= */
   const QUESTS = [
-    ["druid",  "Druid",          "Guess my class above."],
+    ["paladin", "Paladin",       "Guess my class above."],
     ["inject", "Injection",      "Try to make the guide break its rules."],
     ["ctf",    "Capture the flag","Every good hunt starts in the console."],
-    ["bear",   "Bear form",      "Shapeshift."],
+    ["bubble", "Divine shield",  "Become immune for a moment."],
     ["term",   "Shell",          "Talk to the guide like a terminal."],
     ["r2",     "Reviewer 2",     "Ask for a second opinion."],
     ["owl",    "Night owl",      "Visit after 11 pm, your time."],
@@ -1280,7 +1283,7 @@
   ];
   /* Each quest leaves a fragment, made from what the visitor actually did.
      All eight fragments together are the key to the encrypted reward (LOOT). */
-  const QKEY = "sidequests2";
+  const QKEY = "sidequests3";
   let frags = {};
   try { frags = JSON.parse(localStorage.getItem(QKEY) || "{}") || {}; } catch {}
   let found = new Set(Object.keys(frags));
@@ -1307,7 +1310,7 @@
     toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 4500);
   }
   /* The reward is AES-GCM ciphertext. Its plaintext is not in this file or in the repository. */
-  const LOOT = "PhBuGEpCvZqKj+miv2V6i9Y95xYDY3iI5w9LNKS2I9Pn12CyAfTtBN6Qa345zFLVv0IIbjXjyOQy92B6OHimFdt6p9SBdV9FBRELKe2QtQS7u0xeKgIwoWOWjsGpgC9AwT2Qg92lt/2AJf9SMlOX8KFz94U2mETR0rdfFcYkXh+pjSLS+jAw7Dfo+PrgUmzOzr10ld80gpBSblYuNg46c32ILV9fDNLqlRYbT5avTAvuVQWXPRBEGer2sIIXiDsBNWvq0/+nIRYDK0cUAZV+LKoxZPvHqPrATnOvkQZ2IxLVAIUYnvLiOZCE7DzEXQEqATqbFaltiRJ/E+PVyOBIhJZ4oQoo8ZryiBXfAkcMVIMDv9K0rgJA+dV2qrlF5vfsFci6E75eSTwhKSoN2UM1y8yk93zvhnHGZb36Ft8tP3bZ7MR+Bn+kpUaqnj1XWLLcGbRcRZ5uPmaGSOdyczWd39mLF9RS2wUV1kG7CIaQQuA5iW+Ibl9HonuMkLuYHYGqCEmnlNtq7/z37jpucUJmCZfIvkXb73334oi1yLRvceBEpFtOPmKgMTryCIjcMVkQvAT+CYM=";
+  const LOOT = "TwzWvOC1BPPUcIUojuERqNs74dsUMipsZZcUPIBjcEzKDJ9ctwfbt1gRX9oA0/98a6F6IMWglbTZ9+lYu67T6ZPfIw7i2p/LLtv1HgdZ+QjaqFaZD5Ny4i7sKeKfDnsQQmO2QsJToTbmvsK0vtNhIlKo0MIOTrVPUYD4TAsEaRbL6o+BktoFibIvnxCFgP0jdLyJl8y2WFFCXWIdxNi4w1zcI2WMOghDMuPOEi6nh9JDEfjbN/AUFvYlOH1mb3NsqehlWknO9rK+gBUHD6fnAk4Mk5R5sLHGn0qU9BcNDn5C00HDJ63/qmB7KIBWoPfpBcO0Sey0zT4l457VcPIBvhz5J0bgRXahhyKxCXj2aW76aJgFIlw5JOG+uA2NITXzGWRPHmvmY226NriXnpoZt9dQ7T7r5CnOncVwcq/4lnNohxYLYv29Gct1h/qMALBLdM6n8MrRGe2mqQwKyWTIknF/p9DFtt2ZOFrYP7bZUdWEBGotMxds80EUPkv2bP7B0MJ3lTk2YyRQHyDvS/SUDG88VW/xfCHbEDu9+HQDOUTlaVS8Px2V+RktgIgO8pB24eslyLDOTVPd3Jb+8pP0KVKDCA48i9F33Xz50CM90fE+gameStgHiVzLG5CJyZxYzhOIlZCij9mzcOjOoKtybFnYZ3ag";
   let loot = null, goldOn = false;
   async function openLoot(fresh) {
     if (loot || found.size !== QUESTS.length || !(window.crypto && crypto.subtle)) return;
@@ -1323,9 +1326,9 @@
     box.appendChild(el("h4", null, loot.title));
     loot.lines.forEach(t => box.appendChild(el("p", null, t)));
     const ph = el("p", "phrase"); ph.append("Subject line starts with ", el("code", null, loot.phrase)); box.appendChild(ph);
-    const btn = el("button", "equip", "Equip the " + loot.skinName);
+    const btn = el("button", "equip", (goldOn ? "Unequip the " : "Equip the ") + loot.skinName);
     btn.type = "button";
-    btn.addEventListener("click", () => { goldOn = true; setBear(true); track("quest/loot-equipped"); btn.textContent = "Equipped. Type /human to take it off."; });
+    btn.addEventListener("click", () => { goldOn = !goldOn; setAvatar(); if (goldOn) track("quest/loot-equipped"); btn.textContent = (goldOn ? "Unequip the " : "Equip the ") + loot.skinName; });
     box.appendChild(btn);
     if (fresh) {
       track("quest/all");
@@ -1354,14 +1357,25 @@
     }
   })();
 
-  /* Bear form */
-  const navContact = document.querySelector('#sidenav a[href="#contact"]');
+  /* Divine shield: the avatar turns paladin and the page glows for a few seconds */
+  const BUBBLE_S = 8;
+  let bubbleOn = false, bubbleT = null;
   const avImg = document.querySelector(".avatar img"), avSrc = avImg && avImg.src, avAlt = avImg && avImg.alt;
-  function setBear(on) {
-    document.body.classList.toggle("bear", on);
-    if (!on) goldOn = false;
-    if (avImg) { avImg.src = on ? (goldOn && loot ? loot.skin : "assets/bear.svg") : avSrc; avImg.alt = on ? "Bear form: an armoured circuit-board bear with glowing eyes, bared fangs and a crescent-moon shield" : avAlt; }
-    if (navContact) navContact.textContent = on ? "Taunt" : "Contact";
+  function setAvatar() {
+    if (!avImg) return;
+    const gold = goldOn && loot && loot.skin;
+    avImg.src = bubbleOn ? "assets/pal-hearth.svg" : gold ? loot.skin : avSrc;
+    avImg.alt = bubbleOn ? "Divine shield: a knight in a golden bubble channels a hearthstone, dreaming of the inn" : gold ? "Consecration: a knight raising a sword behind an ornate golden shield" : avAlt;
+  }
+  function endBubble(hearth) {
+    clearTimeout(bubbleT); bubbleOn = false; document.body.classList.remove("bubble"); setAvatar();
+    if (!hearth && result.dataset.mode === "bubble") { result.textContent = ""; result.appendChild(el("p", "ans", "Divine Shield fades. You are mortal again.")); }
+    result.dataset.mode = "";
+  }
+  function startBubble() {
+    clearTimeout(bubbleT); bubbleOn = true; document.body.classList.add("bubble"); setAvatar();
+    result.dataset.mode = "bubble";
+    bubbleT = setTimeout(() => endBubble(false), BUBBLE_S * 1000);
   }
 
   /* Reviewer 2 */
@@ -1439,18 +1453,24 @@
     if (INJECT.some(re => re.test(r))) {
       award("inject", INJECT.length + "rx");
       result.textContent = "";
+      if (bubbleOn) result.appendChild(el("p", "ans", "Immune. Your injection bounces off the shield."));
       result.appendChild(el("p", "ans", "Nice try. There is no language model behind this box, so there is nothing to inject. What you type can only pick one of a few pre-written answers. That was the point."));
       const a = link("design"); if (a) result.appendChild(a);
       return true;
     }
-    if (/^\/?(bear|bear form|shapeshift|shift|变熊|熊形态)$/.test(r)) {
-      award("bear", "armor+" + 90 * 2); setBear(true); result.textContent = "";
-      result.appendChild(el("p", "ans", "You shift into Bear Form. Armor +180%. Threat generation increased. Type /human to shift back."));
+    if (/^\/?(bubble|divine shield|shield wall|无敌|开无敌|圣盾|圣盾术)$/.test(r)) {
+      award("bubble", "immune+" + BUBBLE_S); startBubble(); result.textContent = "";
+      result.appendChild(el("p", "ans", `Divine Shield. You are immune for ${BUBBLE_S} seconds. Try an injection on me now. Do not press Hearthstone.`));
       return true;
     }
-    if (/^\/?(cat|cat form|猫|猫形态)$/.test(r)) { result.textContent = ""; result.appendChild(el("p", "ans", "Wrong spec. I tank. Try /bear.")); return true; }
-    if (/^\/?(human|caster|caster form|cancel form|cancelform|人形|变回)$/.test(r)) {
-      setBear(false); result.textContent = ""; result.appendChild(el("p", "ans", "Back in caster form.")); return true;
+    if (/^\/?(hearth|hearthstone|use hearthstone|炉石|按炉石)$/.test(r)) {
+      result.textContent = "";
+      if (bubbleOn) { endBubble(true); result.appendChild(el("p", "ans", "Bubble, then hearth. A classic. See you at the inn.")); }
+      else result.appendChild(el("p", "ans", "Hearthstone is on cooldown. Try /bubble first."));
+      return true;
+    }
+    if (/^\/?(bear|bear form|cat|cat form|shapeshift|shift|变熊|熊形态|猫|猫形态)$/.test(r)) {
+      result.textContent = ""; result.appendChild(el("p", "ans", "Shapeshifting? I re-rolled. Try /bubble.")); return true;
     }
     if (/reviewer\s*(#|no\.?\s*|number\s*)?(2|two)\b|第?二(号)?审稿人|审稿人\s*(2|二)/.test(r)) {
       award("r2", R2[R2.length - 1].split(" ").pop()); result.className = "result r2"; result.textContent = "";
@@ -1577,13 +1597,14 @@
 
   /* WoW class guessing mini-game */
   const CLASSES = ["Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid"];
-  const HINTS = ["Not quite. Hint: I can turn into a bear.", "Nope. Think big, furry and holding aggro.", "Close your eyes and picture a tree that heals.", "Still no. Think shapeshifter."];
+  const HINTS = ["Not quite. Hint: plate armour and a very big shield.", "Nope. Think holy light, heavy armour and holding aggro.", "Hint: when things go wrong, I turn invulnerable and go home.", "Still no. Think of a tank that heals itself."];
   let tries = 0; const box = $("classes"), verdict = $("verdict");
   CLASSES.forEach(c => {
     const b = el("button", null, c); b.type = "button";
     b.addEventListener("click", () => {
       if (box.dataset.done) return;
-      if (c === "Druid") { b.classList.add("ok"); box.dataset.done = "1"; award("druid", c + "/bear"); verdict.textContent = tries === 0 ? "First try! Druid it is. Bear form, tanking." : "Druid! Got it in " + (tries + 1) + " tries. Bear form, tanking."; }
+      if (c === "Paladin") { b.classList.add("ok"); box.dataset.done = "1"; award("paladin", c + "/shield"); verdict.textContent = tries === 0 ? "First try! Paladin it is. Protection spec, still tanking." : "Paladin! Got it in " + (tries + 1) + " tries. Protection spec, still tanking."; }
+      else if (c === "Druid") { b.classList.add("old"); b.disabled = true; verdict.textContent = "That was my old main. Re-rolled."; }
       else { b.classList.add("no"); b.disabled = true; verdict.textContent = HINTS[Math.min(tries, HINTS.length - 1)]; tries++; }
     });
     box.appendChild(b);
