@@ -181,13 +181,16 @@
   .qb b{display:block;color:#5d7487;font-size:.86rem;margin-bottom:2px}
   .qb.got{border-color:#8fd3cf;color:#d4dee5}
   .qb.got b{color:#8fd3cf}
+  .locked{margin:14px 0 0;padding:12px 14px;border:1px dashed #f5c451;border-radius:10px;color:#e8d9a8;font-size:.88rem}
+  .locked b{color:#f5c451}
+  #toast .rw{display:block;text-align:left;color:#f5c451;font-size:.85em;margin-top:2px}
   .loot{margin-top:14px;border:1px solid #f5d38a;border-radius:12px;padding:14px 16px;background:linear-gradient(135deg,#2b2410,#1c2c3a);color:#e8e1c8}
   .loot h4{margin:0 0 6px;color:#f5d38a;font-family:"Press Start 2P",monospace;font-size:.85rem}
   .loot p{margin:0 0 8px}
   .loot .phrase code{background:#14202b;color:#f5d38a;padding:2px 6px;border-radius:6px}
   .loot .equip{margin-top:4px;background:#f5d38a;color:#2b2410;border:0;border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer}
   #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:60;
-    background:#14202b;color:#f5d38a;border:1px solid #2c4152;border-radius:999px;padding:9px 18px;font-size:.9rem;transition:opacity .25s,transform .25s}
+    background:#14202b;color:#f5d38a;border:1px solid #2c4152;border-radius:14px;padding:9px 18px;font-size:.9rem;transition:opacity .25s,transform .25s}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
   #toast a{color:#8fd3cf;margin-left:10px}
   @media (max-width:640px){.qgrid{grid-template-columns:1fr 1fr}}
@@ -449,6 +452,7 @@
       <div class="count" id="qCount"></div>
       <div class="qgrid" id="qGrid"></div>
       <div class="loot" id="qLoot" hidden></div>
+      <p class="locked" id="qLocked">🔒 <b>Sealed reward.</b> Find all side quests to unlock it.</p>
     </div>
     <a class="back" href="#guide">← back to the serious stuff</a>
   </section>
@@ -1306,8 +1310,9 @@
     const q = QUESTS.find(x => x[0] === id); if (!q) return;
     if (found.size === QUESTS.length) { openLoot(true); return; }
     toast.textContent = `Side quest found: ${q[1]} (${found.size}/${QUESTS.length})`;
-    const a = el("a", null, "See all"); a.href = "#after-hours"; toast.appendChild(a);
-    toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 4500);
+    const rw = el("span", "rw", `Find all ${QUESTS.length} to unlock a sealed reward.`); toast.appendChild(rw);
+    const a = el("a", null, "See all"); a.href = "#after-hours"; rw.appendChild(a);
+    toast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("show"), 6000);
   }
   /* The reward is AES-GCM ciphertext. Its plaintext is not in this file or in the repository. */
   const LOOT = "TwzWvOC1BPPUcIUojuERqNs74dsUMipsZZcUPIBjcEzKDJ9ctwfbt1gRX9oA0/98a6F6IMWglbTZ9+lYu67T6ZPfIw7i2p/LLtv1HgdZ+QjaqFaZD5Ny4i7sKeKfDnsQQmO2QsJToTbmvsK0vtNhIlKo0MIOTrVPUYD4TAsEaRbL6o+BktoFibIvnxCFgP0jdLyJl8y2WFFCXWIdxNi4w1zcI2WMOghDMuPOEi6nh9JDEfjbN/AUFvYlOH1mb3NsqehlWknO9rK+gBUHD6fnAk4Mk5R5sLHGn0qU9BcNDn5C00HDJ63/qmB7KIBWoPfpBcO0Sey0zT4l457VcPIBvhz5J0bgRXahhyKxCXj2aW76aJgFIlw5JOG+uA2NITXzGWRPHmvmY226NriXnpoZt9dQ7T7r5CnOncVwcq/4lnNohxYLYv29Gct1h/qMALBLdM6n8MrRGe2mqQwKyWTIknF/p9DFtt2ZOFrYP7bZUdWEBGotMxds80EUPkv2bP7B0MJ3lTk2YyRQHyDvS/SUDG88VW/xfCHbEDu9+HQDOUTlaVS8Px2V+RktgIgO8pB24eslyLDOTVPd3Jb+8pP0KVKDCA48i9F33Xz50CM90fE+gameStgHiVzLG5CJyZxYzhOIlZCij9mzcOjOoKtybFnYZ3ag";
@@ -1322,7 +1327,7 @@
       const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(0, 12) }, key, raw.slice(12));
       loot = JSON.parse(new TextDecoder().decode(pt));
     } catch { return; }
-    const box = $("qLoot"); box.textContent = ""; box.hidden = false;
+    const box = $("qLoot"); box.textContent = ""; box.hidden = false; const lk = $("qLocked"); if (lk) lk.hidden = true;
     box.appendChild(el("h4", null, loot.title));
     loot.lines.forEach(t => box.appendChild(el("p", null, t)));
     const ph = el("p", "phrase"); ph.append("Subject line starts with ", el("code", null, loot.phrase)); box.appendChild(ph);
